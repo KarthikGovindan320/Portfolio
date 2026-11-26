@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Karthik Govindan · Finished products, live and in use</title>
-<meta name="description" content="Karthik Govindan, B.Tech CSE at VIT. Finished products people actually use, most of them live on Google Cloud: civic issue tracking, parking booking, asset management and payroll.">
+<meta name="description" content="Karthik Govindan, B.Tech CSE at VIT. Finished products people actually use, most of them live on Google Cloud: civic issue tracking, collaborative workspaces, gaze-assisted Japanese reading, 3D WebGL games, asset management and payroll.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='11' y='3' width='26' height='26' rx='7' fill='none' stroke='%232338E6' stroke-width='2.5'/%3E%3Crect x='3' y='11' width='26' height='26' rx='7' fill='%23FFD23F'/%3E%3Cpath d='M11 18v12M16.5 18l6.5 6-6.5 6' fill='none' stroke='%232338E6' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#2338E6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -281,13 +281,13 @@
     <div class="stack-wrap">
       <p class="stack-label" id="live-label">Live now · status checked from your browser</p>
       <div class="stack" aria-labelledby="live-label">
-        <a class="win" href="https://assetflow-pyfilhld4a-uc.a.run.app/" data-ping="https://assetflow-pyfilhld4a-uc.a.run.app/" data-state="checking">
-          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">assetflow-pyfilhld4a-uc.a.run.app</span><span class="ping" role="status">checking…</span></div>
-          <img src="img/assetflow.jpg" alt="AssetFlow dashboard" width="1280" height="800">
+        <a class="win" href="https://nexus-os-639026421453.asia-south1.run.app/" data-ping="https://nexus-os-639026421453.asia-south1.run.app/" data-state="checking">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">nexus-os…asia-south1.run.app</span><span class="ping" role="status">checking…</span></div>
+          <img src="img/nexusos.jpg" alt="NexusOS collaborative workspace dashboard" width="1280" height="800">
         </a>
-        <a class="win" href="https://smart-parking-639026421453.asia-south1.run.app/" data-ping="https://smart-parking-639026421453.asia-south1.run.app/" data-state="checking">
-          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">smart-parking…asia-south1.run.app</span><span class="ping" role="status">checking…</span></div>
-          <img src="img/smart-parking.jpg" alt="Smart Parking map of free bays in Coimbatore" width="1280" height="800">
+        <a class="win" href="https://yomu-639026421453.asia-south1.run.app/" data-ping="https://yomu-639026421453.asia-south1.run.app/" data-state="checking">
+          <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">yomu…asia-south1.run.app</span><span class="ping" role="status">checking…</span></div>
+          <img src="img/yomu.jpg" alt="Yomu adaptive Japanese reading tutor" width="1280" height="800">
         </a>
         <a class="win" href="https://civicresolve-639026421453.asia-south1.run.app/" data-ping="https://civicresolve-639026421453.asia-south1.run.app/" data-state="checking">
           <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">civicresolve…asia-south1.run.app</span><span class="ping" role="status">checking…</span></div>
@@ -329,6 +329,69 @@
 
         <article class="case">
           <figure class="frame-col">
+            <div class="frame"><img src="img/nexusos.jpg" alt="NexusOS collaborative workspace showing task breakdown, recent activity, pages, knowledge graph, workflows, meetings, and AI agents." width="1280" height="800" loading="lazy"></div>
+            <figcaption>Seeded engineering workspace with docs, tasks, graph, workflows and AI agents</figcaption>
+          </figure>
+          <div>
+            <h3>NexusOS</h3>
+            <p class="tagline">Docs, Kanban, knowledge graph, visual workflows, meetings and AI agents in one local-first workspace.</p>
+            <ul class="badges"><li class="live">● Live demo</li><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>WebSockets</li></ul>
+            <ul class="facts">
+              <li>Rich TipTap pages, drag-and-drop task boards, force-directed knowledge graph, whiteboards and decision logs</li>
+              <li>Meeting transcription and action-item sync backed by a Go 1.25 API, Redis, MinIO and a Manifest V3 Chrome extension</li>
+              <li>Interactive live workspace with one-click demo sign-in and automated frontend &amp; Go test suites</li>
+            </ul>
+            <div class="links">
+              <a class="btn primary" href="https://nexus-os-639026421453.asia-south1.run.app/">Try it live</a>
+              <a class="btn" href="https://github.com/KarthikGovindan320/Nexus-2.0">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="frame-col">
+            <div class="frame"><img src="img/yomu.jpg" alt="Yomu Japanese reading interface showing a JLPT N5 passage with inline furigana, romaji, and dictionary lookup." width="1280" height="800" loading="lazy"></div>
+            <figcaption>Adaptive Japanese reader with instant furigana, grammar notes and gaze assist</figcaption>
+          </figure>
+          <div>
+            <h3>Yomu</h3>
+            <p class="tagline">Reading that teaches itself: hesitate on a Japanese word, and its reading and meaning appear on the spot.</p>
+            <ul class="badges"><li class="live">● Live demo</li><li>Next.js</li><li>MediaPipe</li><li>Prisma</li><li>SQLite</li></ul>
+            <ul class="facts">
+              <li>Zero-egress browser webcam gaze tracker using local MediaPipe FaceMesh, polynomial ridge regression and 1€ smoothing</li>
+              <li>Kuromoji morphological analysis, aligned furigana, ~44,750 JMdict entries and a half-life forgetting-curve memory model</li>
+              <li>40 graded JLPT N5–N2 passages, Anki CSV export, one-click demo reader and 142 automated tests</li>
+            </ul>
+            <div class="links">
+              <a class="btn primary" href="https://yomu-639026421453.asia-south1.run.app/">Try it live</a>
+              <a class="btn" href="https://github.com/KarthikGovindan320/Japanese-Learning-Tool">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="frame-col">
+            <div class="frame"><img src="img/pixel-paws.jpg" alt="Pixel Paws: Tiny Isles pixel-art island with pets, cottage, pond, decor, and care tray." width="1280" height="800" loading="lazy"></div>
+            <figcaption>Hand-authored pixel island with 10 pet species, minigames and a 3D ocean dive</figcaption>
+          </figure>
+          <div>
+            <h3>Pixel Paws: Tiny Isles</h3>
+            <p class="tagline">A zero-dependency pixel-art pet island — with shareable Island Codes and a first-person 3D WebGL ocean.</p>
+            <ul class="badges"><li class="live">● Live demo</li><li>JavaScript</li><li>Canvas</li><li>WebGL</li><li>PWA</li></ul>
+            <ul class="facts">
+              <li>Every sprite, chiptune loop and seafloor shader is synthesized directly in plain JavaScript with no build step</li>
+              <li>Async multiplayer via self-contained Island &amp; Gift Codes, an 8-chapter story campaign and deterministic wild isles</li>
+              <li>Plunge into whirlpools for a hand-written WebGL1 3D ocean with procedural reefs, schooling fish and pearl whales</li>
+            </ul>
+            <div class="links">
+              <a class="btn primary" href="https://pixel-paws-639026421453.asia-south1.run.app/">Play live</a>
+              <a class="btn" href="https://github.com/KarthikGovindan320/Pet-Game">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="frame-col">
             <div class="frame"><img src="img/peoplepay360.jpg" alt="PeoplePay360 payroll dashboard: total net paid, payslips, average salary, attendance health, salary cost by department and a monthly net salary trend." width="1280" height="800" loading="lazy"></div>
             <figcaption>Payroll dashboard over 350 seeded employees and six months of payruns</figcaption>
           </figure>
@@ -359,32 +422,11 @@
             <ul class="facts">
               <li>Assign to people or departments, transfer with approvals, book shared resources</li>
               <li>Double-assigning an asset is refused by the database, not just the UI</li>
-              <li>Built at a hackathon as a team of three, then extended</li>
+              <li>Built at a hackathon as a team of three, with live private demo organisations</li>
             </ul>
             <div class="links">
               <a class="btn primary" href="https://assetflow-pyfilhld4a-uc.a.run.app/">Try it live</a>
               <a class="btn" href="https://github.com/KarthikGovindan320/AssetFlow">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="case">
-          <figure class="frame-col">
-            <div class="frame"><img src="img/smart-parking.jpg" alt="Smart Parking: a map of Coimbatore with the free-bay count on each car park, beside a list sorted by most free bays." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Live map of free bays across Coimbatore</figcaption>
-          </figure>
-          <div>
-            <h3>Smart Parking</h3>
-            <p class="tagline">See which car parks have room, book a bay, and drive in with a QR code.</p>
-            <ul class="badges"><li class="live">● Live demo</li><li>TypeScript</li><li>Node 24</li><li>Express</li><li>SQLite</li><li>Leaflet</li></ul>
-            <ul class="facts">
-              <li>Live map of 11 Coimbatore car parks with free-bay counts, booked in 15-minute blocks</li>
-              <li>Capacity is checked inside a database transaction, so the last bay is never sold twice, even under concurrent requests</li>
-              <li>Wallet with a ledger, cancel up to 15 minutes before, no-shows free the bay after 15; signed QR check-in for attendants; 27 automated tests</li>
-            </ul>
-            <div class="links">
-              <a class="btn primary" href="https://smart-parking-639026421453.asia-south1.run.app/">Try it live</a>
-              <a class="btn" href="https://github.com/KarthikGovindan320/Parking-Availability-Map">Code</a>
             </div>
           </div>
         </article>
@@ -420,14 +462,14 @@
   <section id="more" class="more-section" aria-labelledby="more-title">
     <div class="wrap">
       <p class="eyebrow">More projects</p>
-      <h2 class="section-title" id="more-title">Smaller builds and experiments.</h2>
+      <h2 class="section-title" id="more-title">Systems, vision &amp; ML builds.</h2>
       <div class="grid-more">
-        <a class="mini" href="https://github.com/KarthikGovindan320/degraded-frame-retrieval"><strong>Degraded frame retrieval</strong><span>Text-to-image search over low-quality camera frames, weighting each crop by how reliable it is. In progress.</span><em>PyTorch · CLIP · SigLIP</em></a>
+        <a class="mini" href="https://smart-parking-639026421453.asia-south1.run.app/"><strong>Smart Parking</strong><span>Live Coimbatore car-park availability with transactional bay booking, wallet ledger and signed QR check-in. Live.</span><em>TypeScript · Node 24 · SQLite</em></a>
+        <a class="mini" href="https://github.com/KarthikGovindan320/SurgiTrack"><strong>SurgiTrack &amp; MediMarkAR</strong><span>Real-time 6-DOF ArUco pose tracking with Kalman filtering for sterile-field monitoring and clinical trolleys.</span><em>C++ · OpenCV · CMake</em></a>
+        <a class="mini" href="https://github.com/KarthikGovindan320/degraded-frame-retrieval"><strong>Degraded frame retrieval</strong><span>Text-to-image search over low-quality camera frames, weighting each crop by how reliable it is.</span><em>PyTorch · CLIP · SigLIP</em></a>
+        <a class="mini" href="https://github.com/KarthikGovindan320/xbow"><strong>XBow</strong><span>Optical target tracking and predictive aim control bridging OpenCV vision with an ESP32 actuator rig.</span><em>Python · OpenCV · ESP32</em></a>
         <a class="mini" href="https://github.com/KarthikGovindan320/Circuit-solving-NN"><strong>Circuit-solving NN</strong><span>A neural network that learns a resistor circuit's node voltages, checked against exact nodal analysis.</span><em>PyTorch</em></a>
-        <a class="mini" href="https://github.com/KarthikGovindan320/LogisticRegressionModel"><strong>Logistic regression from scratch</strong><span>Heart disease prediction in plain NumPy, matching scikit-learn's accuracy.</span><em>NumPy</em></a>
         <a class="mini" href="https://github.com/KarthikGovindan320/Sudoku-solver"><strong>Sudoku solver</strong><span>Constraint propagation with most-constrained-first search; the "world's hardest" puzzle in 0.3 s.</span><em>Python</em></a>
-        <a class="mini" href="https://chhotadhobi-639026421453.asia-south1.run.app/"><strong>Chhota Dhobhi</strong><span>Website for a laundry business: services, pricing, pickups and order tracking. Live.</span><em>HTML · CSS · JS</em></a>
-        <a class="mini" href="https://github.com/KarthikGovindan320/Study-Focus-Bot"><strong>Study Focus Bot</strong><span>Webcam focus tracker that logs a break whenever you step away from your desk.</span><em>Python · OpenCV</em></a>
       </div>
     </div>
   </section>
