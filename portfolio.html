@@ -160,6 +160,7 @@
   .case:nth-child(even) .frame-col { order: 2; }
   .frame-col { margin: 0; }
   .frame {
+    position: relative;
     border-radius: 14px; overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -168,28 +169,41 @@
   }
   .case:hover .frame { transform: translateY(-6px); }
   .frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-  .dual-frame {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .75rem;
-    padding: .75rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 30px 60px -30px rgba(15, 18, 60, .35);
-    transition: transform .35s cubic-bezier(.2,.8,.2,1);
-  }
-  .case:hover .dual-frame { transform: translateY(-6px); }
-  .dual-frame img {
+  .frame.has-gif { cursor: pointer; }
+  .frame.has-gif img.anim {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    background: var(--paper);
-    border-radius: 8px;
-    border: 1px solid var(--line);
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity .22s ease;
+    pointer-events: none;
   }
-  @media (max-width: 600px) { .dual-frame { grid-template-columns: 1fr; } }
+  .case:hover .frame.has-gif.ready img.anim,
+  .case:focus-within .frame.has-gif.ready img.anim,
+  .frame.has-gif.playing.ready img.anim { opacity: 1; }
+  .gif-pill {
+    position: absolute;
+    right: .7rem;
+    bottom: .7rem;
+    z-index: 2;
+    padding: .34rem .62rem;
+    border-radius: 999px;
+    background: rgba(15, 18, 34, .78);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font: 500 .68rem/1 var(--mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: opacity .2s ease, background .2s ease;
+  }
+  .case:hover .frame.has-gif.ready .gif-pill,
+  .frame.has-gif.playing.ready .gif-pill {
+    background: rgba(35, 56, 230, .9);
+  }
   .frame-col figcaption { margin-top: .7rem; font: 400 .8rem/1.4 var(--mono); color: var(--muted); }
   .case h3 { margin: 0; font: 800 clamp(2rem, 4.2vw, 3.1rem)/1 var(--display); letter-spacing: -.035em; }
   .tagline { margin: .6rem 0 0; font: 500 1.1rem/1.4 var(--body); }
@@ -331,8 +345,8 @@
       <div class="showcase">
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/civicresolve.jpg" alt="CivicResolve's public dashboard: open, critical and overdue counts, department on-time rates and a map of reported issues in Vellore." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Public tracking dashboard on the live deployment</figcaption>
+            <div class="frame has-gif" data-gif="img/civicresolve.gif"><img class="still" src="img/civicresolve.jpg" alt="CivicResolve's public dashboard: open, critical and overdue counts, department on-time rates and a map of reported issues in Vellore." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
+            <figcaption>Public tracking dashboard &amp; live map — hover to play walkthrough</figcaption>
           </figure>
           <div>
             <h3>CivicResolve</h3>
@@ -352,8 +366,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/nexusos.jpg" alt="NexusOS collaborative workspace showing task breakdown, recent activity, pages, knowledge graph, workflows, meetings, and AI agents." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Seeded engineering workspace with docs, tasks, graph, workflows and AI agents</figcaption>
+            <div class="frame has-gif" data-gif="img/nexusos.gif"><img class="still" src="img/nexusos.jpg" alt="NexusOS collaborative workspace showing task breakdown, recent activity, pages, knowledge graph, workflows, meetings, and AI agents." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
+            <figcaption>Seeded engineering workspace — hover to walk through tasks, graph &amp; workflows</figcaption>
           </figure>
           <div>
             <h3>NexusOS</h3>
@@ -373,8 +387,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/yomu.jpg" alt="Yomu Japanese reading interface showing a JLPT N5 passage with inline furigana, romaji, and dictionary lookup." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Adaptive Japanese reader with instant furigana, grammar notes and gaze assist</figcaption>
+            <div class="frame has-gif" data-gif="img/yomu.gif"><img class="still" src="img/yomu.jpg" alt="Yomu Japanese reading interface showing a JLPT N5 passage with inline furigana, romaji, and dictionary lookup." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
+            <figcaption>Adaptive Japanese reader — hover to see instant furigana &amp; lookups</figcaption>
           </figure>
           <div>
             <h3>Yomu</h3>
@@ -394,8 +408,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/pixel-paws.jpg" alt="Pixel Paws: Tiny Isles pixel-art island with pets, cottage, pond, decor, and care tray." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Hand-authored pixel island with 10 pet species, minigames and a 3D ocean dive</figcaption>
+            <div class="frame has-gif" data-gif="img/pixel-paws.gif"><img class="still" src="img/pixel-paws.jpg" alt="Pixel Paws: Tiny Isles pixel-art island with pets, cottage, pond, decor, and care tray." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
+            <figcaption>Hand-authored pixel island — hover to watch pets roam &amp; interact</figcaption>
           </figure>
           <div>
             <h3>Pixel Paws: Tiny Isles</h3>
@@ -435,8 +449,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/assetflow.jpg" alt="AssetFlow dashboard: assets available and allocated, maintenance, bookings, pending transfers and an overdue return." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Dashboard of the live demo organisation</figcaption>
+            <div class="frame has-gif" data-gif="img/assetflow.gif"><img class="still" src="img/assetflow.jpg" alt="AssetFlow dashboard: assets available and allocated, maintenance, bookings, pending transfers and an overdue return." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
+            <figcaption>Live demo organisation — hover to browse assets, bookings &amp; transfers</figcaption>
           </figure>
           <div>
             <h3>AssetFlow</h3>
@@ -506,28 +520,25 @@
       <div class="showcase">
         <article class="case">
           <figure class="frame-col">
-            <div class="dual-frame">
-              <img src="img/rocketry-openrocket.png" alt="OpenRocket schematic of the rocket airframe, fins, and motor layout" loading="lazy">
-              <img src="img/rocketry-gimbal.png" alt="FreeCAD 3D render of the 2-axis thrust vector control gimbal mount" loading="lazy">
-            </div>
-            <figcaption>OpenRocket airframe schematic (left) and 2-axis TVC gimbal mount CAD render (right)</figcaption>
+            <div class="frame has-gif" data-gif="img/rocketry.gif"><img class="still" src="img/rocketry.jpg" alt="Composite engineering plate: OpenRocket airframe schematic, 2-axis Cardan TVC gimbal mount CAD model, and routed ESP32-S3 KiCad flight computer PCB." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for CAD motion</span></div>
+            <figcaption>OpenRocket schematic, 1:1 CadQuery TVC gimbal &amp; KiCad flight PCB — hover to watch gimbal turbulence response</figcaption>
           </figure>
           <div>
             <h3>Model Rocketry &amp; TVC</h3>
-            <p class="tagline">Aerodynamics, thrust vector control gimbals, and custom flight avionics—from simulation to CAD.</p>
-            <ul class="badges"><li>OpenRocket</li><li>FreeCAD</li><li>KiCad</li><li>Control Systems</li></ul>
+            <p class="tagline">Aerodynamics, thrust vector control gimbals, and custom flight avionics—from simulation to 1:1 CAD.</p>
+            <ul class="badges"><li>OpenRocket</li><li>CadQuery · FreeCAD</li><li>KiCad</li><li>Control Systems</li></ul>
             <ul class="facts">
               <li>Airframe, staging, and flight-envelope simulations built in OpenRocket across single- and two-stage vehicles</li>
-              <li>Parametric 2-axis thrust vector control (TVC) gimbal mount modeled in FreeCAD with pitch/yaw deflection studies</li>
-              <li>Custom ESP32-S3 flight computer schematic &amp; PCB layout in KiCad alongside a self-authored rocketry study handbook</li>
+              <li>Parametric 2-axis Cardan thrust vector control (TVC) gimbal mount modeled in CadQuery &amp; FreeCAD with servo pushrod kinematics</li>
+              <li>Custom ESP32-S3 flight computer schematic &amp; routed PCB in KiCad alongside a self-authored rocketry study handbook</li>
             </ul>
           </div>
         </article>
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/journal.png" alt="Personal Journal landing page featuring The Only Thing We Own" loading="lazy"></div>
-            <figcaption>Personal Journal — essays and notes set on digital cotton paper</figcaption>
+            <div class="frame has-gif" data-gif="img/journal.gif"><img class="still" src="img/journal.png" alt="Personal Journal landing page featuring The Only Thing We Own" width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for preview</span></div>
+            <figcaption>Personal Journal — hover to open &amp; scroll through an essay on cotton paper</figcaption>
           </figure>
           <div>
             <h3>Personal Journal</h3>
@@ -611,6 +622,42 @@
       clearTimeout(abort);
     }
   });
+
+  // Hover-to-play animated GIF previews: lazy-load on first hover/touch, smooth crossfade, zero layout shift.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion) {
+    document.querySelectorAll('.frame.has-gif').forEach((frame) => {
+      const card = frame.closest('.case') || frame;
+      const anim = frame.querySelector('img.anim');
+      const pill = frame.querySelector('.gif-pill');
+      const gifUrl = frame.dataset.gif;
+      let loaded = false;
+
+      const ensureLoaded = () => {
+        if (loaded || !gifUrl) return;
+        loaded = true;
+        if (pill) pill.textContent = 'Loading…';
+        anim.onload = () => {
+          frame.classList.add('ready');
+          if (pill) pill.textContent = '● Playing';
+        };
+        anim.src = gifUrl;
+      };
+
+      card.addEventListener('pointerenter', () => {
+        ensureLoaded();
+        if (frame.classList.contains('ready') && pill) pill.textContent = '● Playing';
+      });
+      card.addEventListener('pointerleave', () => {
+        if (!frame.classList.contains('playing') && pill) pill.textContent = '▶ Hover for demo';
+      });
+      frame.addEventListener('click', () => {
+        ensureLoaded();
+        const on = frame.classList.toggle('playing');
+        if (pill) pill.textContent = on ? '● Playing' : '▶ Hover for demo';
+      });
+    });
+  }
 </script>
 </body>
 </html>
