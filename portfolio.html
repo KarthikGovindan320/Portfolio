@@ -168,6 +168,28 @@
   }
   .case:hover .frame { transform: translateY(-6px); }
   .frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .dual-frame {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    padding: .75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 30px 60px -30px rgba(15, 18, 60, .35);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .case:hover .dual-frame { transform: translateY(-6px); }
+  .dual-frame img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: var(--paper);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 600px) { .dual-frame { grid-template-columns: 1fr; } }
   .frame-col figcaption { margin-top: .7rem; font: 400 .8rem/1.4 var(--mono); color: var(--muted); }
   .case h3 { margin: 0; font: 800 clamp(2rem, 4.2vw, 3.1rem)/1 var(--display); letter-spacing: -.035em; }
   .tagline { margin: .6rem 0 0; font: 500 1.1rem/1.4 var(--body); }
@@ -261,6 +283,7 @@
     <nav aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#more">More</a>
+      <a href="#beyond">Other Than Software</a>
       <a href="#writing">Writing</a>
       <a href="#about">About</a>
     </nav>
@@ -470,6 +493,56 @@
         <a class="mini" href="https://github.com/KarthikGovindan320/xbow"><strong>XBow</strong><span>Optical target tracking and predictive aim control bridging OpenCV vision with an ESP32 actuator rig.</span><em>Python · OpenCV · ESP32</em></a>
         <a class="mini" href="https://github.com/KarthikGovindan320/Circuit-solving-NN"><strong>Circuit-solving NN</strong><span>A neural network that learns a resistor circuit's node voltages, checked against exact nodal analysis.</span><em>PyTorch</em></a>
         <a class="mini" href="https://github.com/KarthikGovindan320/Sudoku-solver"><strong>Sudoku solver</strong><span>Constraint propagation with most-constrained-first search; the "world's hardest" puzzle in 0.3 s.</span><em>Python</em></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="beyond" aria-labelledby="beyond-title">
+    <div class="wrap">
+      <p class="eyebrow">Other than software</p>
+      <h2 class="section-title" id="beyond-title">Rocketry, hardware &amp; essays.</h2>
+      <p class="section-intro">Things I build, study, and write outside pure software engineering—a growing shelf for hobbies and side pursuits.</p>
+
+      <div class="showcase">
+        <article class="case">
+          <figure class="frame-col">
+            <div class="dual-frame">
+              <img src="img/rocketry-openrocket.png" alt="OpenRocket schematic of the rocket airframe, fins, and motor layout" loading="lazy">
+              <img src="img/rocketry-gimbal.png" alt="FreeCAD 3D render of the 2-axis thrust vector control gimbal mount" loading="lazy">
+            </div>
+            <figcaption>OpenRocket airframe schematic (left) and 2-axis TVC gimbal mount CAD render (right)</figcaption>
+          </figure>
+          <div>
+            <h3>Model Rocketry &amp; TVC</h3>
+            <p class="tagline">Aerodynamics, thrust vector control gimbals, and custom flight avionics—from simulation to CAD.</p>
+            <ul class="badges"><li>OpenRocket</li><li>FreeCAD</li><li>KiCad</li><li>Control Systems</li></ul>
+            <ul class="facts">
+              <li>Airframe, staging, and flight-envelope simulations built in OpenRocket across single- and two-stage vehicles</li>
+              <li>Parametric 2-axis thrust vector control (TVC) gimbal mount modeled in FreeCAD with pitch/yaw deflection studies</li>
+              <li>Custom ESP32-S3 flight computer schematic &amp; PCB layout in KiCad alongside a self-authored rocketry study handbook</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case">
+          <figure class="frame-col">
+            <div class="frame"><img src="img/journal.png" alt="Personal Journal landing page featuring The Only Thing We Own" loading="lazy"></div>
+            <figcaption>Personal Journal — essays and notes set on digital cotton paper</figcaption>
+          </figure>
+          <div>
+            <h3>Personal Journal</h3>
+            <p class="tagline">A quiet wall of personal essays, philosophy notes, and observations—free of feeds and algorithms.</p>
+            <ul class="badges"><li class="live">● Live</li><li>Essays</li><li>Philosophy</li><li>Notes</li></ul>
+            <ul class="facts">
+              <li>A calm, read-only digital commonplace book for long-form reflections and reading notes</li>
+              <li>Kicked off with <em>The Only Thing We Own</em>, a meditation on Seneca&rsquo;s first letter to Lucilius</li>
+              <li>Built to grow steadily over time as a personal archive of writing</li>
+            </ul>
+            <div class="links">
+              <a class="btn primary" href="https://personal-blog-639026421453.us-central1.run.app/">Read the journal</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
