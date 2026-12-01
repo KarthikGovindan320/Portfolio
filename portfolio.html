@@ -168,42 +168,7 @@
     transition: transform .35s cubic-bezier(.2,.8,.2,1);
   }
   .case:hover .frame { transform: translateY(-6px); }
-  .frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-  .frame.has-gif { cursor: pointer; }
-  .frame.has-gif img.anim {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    opacity: 0;
-    transition: opacity .22s ease;
-    pointer-events: none;
-  }
-  .case:hover .frame.has-gif.ready img.anim,
-  .case:focus-within .frame.has-gif.ready img.anim,
-  .frame.has-gif.playing.ready img.anim { opacity: 1; }
-  .gif-pill {
-    position: absolute;
-    right: .7rem;
-    bottom: .7rem;
-    z-index: 2;
-    padding: .34rem .62rem;
-    border-radius: 999px;
-    background: rgba(15, 18, 34, .78);
-    backdrop-filter: blur(6px);
-    color: #fff;
-    font: 500 .68rem/1 var(--mono);
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    pointer-events: none;
-    transition: opacity .2s ease, background .2s ease;
-  }
-  .case:hover .frame.has-gif.ready .gif-pill,
-  .frame.has-gif.playing.ready .gif-pill {
-    background: rgba(35, 56, 230, .9);
-  }
+  .frame img, .frame video { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
   .frame-col figcaption { margin-top: .7rem; font: 400 .8rem/1.4 var(--mono); color: var(--muted); }
   .case h3 { margin: 0; font: 800 clamp(2rem, 4.2vw, 3.1rem)/1 var(--display); letter-spacing: -.035em; }
   .tagline { margin: .6rem 0 0; font: 500 1.1rem/1.4 var(--body); }
@@ -345,8 +310,8 @@
       <div class="showcase">
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/civicresolve.gif"><img class="still" src="img/civicresolve.jpg" alt="CivicResolve's public dashboard: open, critical and overdue counts, department on-time rates and a map of reported issues in Vellore." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
-            <figcaption>Public tracking dashboard &amp; live map — hover to play walkthrough</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/civicresolve.jpg" width="1280" height="800" aria-label="CivicResolve live dashboard walkthrough"><source src="vid/civicresolve.mp4" type="video/mp4"></video></div>
+            <figcaption>Public tracking dashboard, live Vellore issue map &amp; multimodal report flow</figcaption>
           </figure>
           <div>
             <h3>CivicResolve</h3>
@@ -366,8 +331,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/nexusos.gif"><img class="still" src="img/nexusos.jpg" alt="NexusOS collaborative workspace showing task breakdown, recent activity, pages, knowledge graph, workflows, meetings, and AI agents." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
-            <figcaption>Seeded engineering workspace — hover to walk through tasks, graph &amp; workflows</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/nexusos.jpg" width="1280" height="800" aria-label="NexusOS workspace walkthrough"><source src="vid/nexusos.mp4" type="video/mp4"></video></div>
+            <figcaption>Seeded engineering workspace: tasks, knowledge graph, docs &amp; workflows</figcaption>
           </figure>
           <div>
             <h3>NexusOS</h3>
@@ -387,8 +352,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/yomu.gif"><img class="still" src="img/yomu.jpg" alt="Yomu Japanese reading interface showing a JLPT N5 passage with inline furigana, romaji, and dictionary lookup." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
-            <figcaption>Adaptive Japanese reader — hover to see instant furigana &amp; lookups</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/yomu.jpg" width="1280" height="800" aria-label="Yomu Japanese reader demo"><source src="vid/yomu.mp4" type="video/mp4"></video></div>
+            <figcaption>Adaptive Japanese reader with instant furigana &amp; dictionary lookups</figcaption>
           </figure>
           <div>
             <h3>Yomu</h3>
@@ -408,8 +373,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/pixel-paws.gif"><img class="still" src="img/pixel-paws.jpg" alt="Pixel Paws: Tiny Isles pixel-art island with pets, cottage, pond, decor, and care tray." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
-            <figcaption>Hand-authored pixel island — hover to watch pets roam &amp; interact</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/pixel-paws.jpg" width="1280" height="800" aria-label="Pixel Paws: Tiny Isles gameplay"><source src="vid/pixel-paws.mp4" type="video/mp4"></video></div>
+            <figcaption>Hand-authored pixel island with roaming pets, care tray &amp; 3D ocean dive</figcaption>
           </figure>
           <div>
             <h3>Pixel Paws: Tiny Isles</h3>
@@ -429,8 +394,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame"><img src="img/peoplepay360.jpg" alt="PeoplePay360 payroll dashboard: total net paid, payslips, average salary, attendance health, salary cost by department and a monthly net salary trend." width="1280" height="800" loading="lazy"></div>
-            <figcaption>Payroll dashboard over 350 seeded employees and six months of payruns</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/peoplepay360.jpg" width="1280" height="800" aria-label="PeoplePay360 HR and payroll walkthrough"><source src="vid/peoplepay360.mp4" type="video/mp4"></video></div>
+            <figcaption>Payroll dashboard, employee contracts, payruns &amp; frozen payslips over 350 employees</figcaption>
           </figure>
           <div>
             <h3>PeoplePay360</h3>
@@ -449,8 +414,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/assetflow.gif"><img class="still" src="img/assetflow.jpg" alt="AssetFlow dashboard: assets available and allocated, maintenance, bookings, pending transfers and an overdue return." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for demo</span></div>
-            <figcaption>Live demo organisation — hover to browse assets, bookings &amp; transfers</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/assetflow.jpg" width="1280" height="800" aria-label="AssetFlow ERP dashboard walkthrough"><source src="vid/assetflow.mp4" type="video/mp4"></video></div>
+            <figcaption>Live demo organisation: asset directory, allocations, bookings &amp; transfers</figcaption>
           </figure>
           <div>
             <h3>AssetFlow</h3>
@@ -520,8 +485,8 @@
       <div class="showcase">
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/rocketry.gif"><img class="still" src="img/rocketry.jpg" alt="Composite engineering plate: OpenRocket airframe schematic, 2-axis Cardan TVC gimbal mount CAD model, and routed ESP32-S3 KiCad flight computer PCB." width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for CAD motion</span></div>
-            <figcaption>OpenRocket schematic, 1:1 CadQuery TVC gimbal &amp; KiCad flight PCB — hover to watch gimbal turbulence response</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/rocketry.jpg" width="1280" height="800" aria-label="OpenRocket schematic, animated 2-axis Cardan TVC gimbal CAD, and KiCad flight computer PCB"><source src="vid/rocketry.mp4" type="video/mp4"></video></div>
+            <figcaption>OpenRocket schematic, 1:1 CadQuery TVC gimbal articulating in pitch &amp; yaw, and KiCad flight PCB</figcaption>
           </figure>
           <div>
             <h3>Model Rocketry &amp; TVC</h3>
@@ -537,8 +502,8 @@
 
         <article class="case">
           <figure class="frame-col">
-            <div class="frame has-gif" data-gif="img/journal.gif"><img class="still" src="img/journal.png" alt="Personal Journal landing page featuring The Only Thing We Own" width="1280" height="800" loading="lazy"><img class="anim" alt="" aria-hidden="true"><span class="gif-pill" aria-hidden="true">▶ Hover for preview</span></div>
-            <figcaption>Personal Journal — hover to open &amp; scroll through an essay on cotton paper</figcaption>
+            <div class="frame"><video autoplay loop muted playsinline preload="auto" poster="img/journal.png" width="1280" height="800" aria-label="Personal Journal reading experience"><source src="vid/journal.mp4" type="video/mp4"></video></div>
+            <figcaption>Personal Journal — essays and notes set on digital cotton paper</figcaption>
           </figure>
           <div>
             <h3>Personal Journal</h3>
@@ -623,40 +588,9 @@
     }
   });
 
-  // Hover-to-play animated GIF previews: lazy-load on first hover/touch, smooth crossfade, zero layout shift.
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reducedMotion) {
-    document.querySelectorAll('.frame.has-gif').forEach((frame) => {
-      const card = frame.closest('.case') || frame;
-      const anim = frame.querySelector('img.anim');
-      const pill = frame.querySelector('.gif-pill');
-      const gifUrl = frame.dataset.gif;
-      let loaded = false;
-
-      const ensureLoaded = () => {
-        if (loaded || !gifUrl) return;
-        loaded = true;
-        if (pill) pill.textContent = 'Loading…';
-        anim.onload = () => {
-          frame.classList.add('ready');
-          if (pill) pill.textContent = '● Playing';
-        };
-        anim.src = gifUrl;
-      };
-
-      card.addEventListener('pointerenter', () => {
-        ensureLoaded();
-        if (frame.classList.contains('ready') && pill) pill.textContent = '● Playing';
-      });
-      card.addEventListener('pointerleave', () => {
-        if (!frame.classList.contains('playing') && pill) pill.textContent = '▶ Hover for demo';
-      });
-      frame.addEventListener('click', () => {
-        ensureLoaded();
-        const on = frame.classList.toggle('playing');
-        if (pill) pill.textContent = on ? '● Playing' : '▶ Hover for demo';
-      });
-    });
+  // Respect prefers-reduced-motion: pause autoplay preview videos if requested.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.frame video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
   }
 </script>
 </body>
